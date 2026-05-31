@@ -1,0 +1,99 @@
+<svg width="860" height="740" viewBox="0 0 860 740" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Uptime Pulse — System Architecture</title>
+  <desc>System architecture showing Next.js frontend, Fastify API, PostgreSQL, Redis, BullMQ queue, and worker layers</desc>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#8892a4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="860" height="740" fill="#0f1117" rx="12"/>
+
+  <!-- ── ROW 1: Frontend ── -->
+  <rect x="280" y="30" width="300" height="64" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+  <text x="430" y="56" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#a5b4fc" text-anchor="middle">Next.js Dashboard</text>
+  <text x="430" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#6366f1" text-anchor="middle">Auth · Monitor list · Live SSE feed</text>
+
+  <!-- Arrow: Frontend → API -->
+  <line x1="430" y1="94" x2="430" y2="154" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="445" y="108" width="88" height="18" rx="4" fill="#0f1117"/>
+  <text x="489" y="121" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8892a4" text-anchor="middle">HTTP + SSE</text>
+
+  <!-- ── ROW 2: Fastify API ── -->
+  <rect x="180" y="154" width="500" height="64" rx="8" fill="#0d2d2a" stroke="#10b981" stroke-width="1"/>
+  <text x="430" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#6ee7b7" text-anchor="middle">Fastify API</text>
+  <text x="430" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#10b981" text-anchor="middle">auth · monitors · checks · alerts · SSE manager</text>
+
+  <!-- Arrow: API → PostgreSQL -->
+  <line x1="280" y1="218" x2="170" y2="308" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="185" y="268" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8892a4" text-anchor="middle">SQL queries</text>
+
+  <!-- Arrow: API → Redis -->
+  <line x1="580" y1="218" x2="690" y2="308" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="670" y="268" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8892a4" text-anchor="middle">JWT blocklist</text>
+
+  <!-- Arrow: API → BullMQ Queue -->
+  <line x1="430" y1="218" x2="430" y2="398" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+  <rect x="445" y="298" width="90" height="18" rx="4" fill="#0f1117"/>
+  <text x="490" y="311" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8892a4" text-anchor="middle">schedule job</text>
+
+  <!-- ── ROW 3: PostgreSQL + Redis ── -->
+  <rect x="40" y="308" width="260" height="64" rx="8" fill="#2d1f00" stroke="#f59e0b" stroke-width="1"/>
+  <text x="170" y="334" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#fcd34d" text-anchor="middle">PostgreSQL</text>
+  <text x="170" y="354" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#f59e0b" text-anchor="middle">users · monitors · checks · alerts</text>
+
+  <rect x="560" y="308" width="260" height="64" rx="8" fill="#2d1010" stroke="#ef4444" stroke-width="1"/>
+  <text x="690" y="334" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#fca5a5" text-anchor="middle">Redis</text>
+  <text x="690" y="354" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#ef4444" text-anchor="middle">JWT blocklist · BullMQ store</text>
+
+  <!-- ── ROW 4: BullMQ Queue ── -->
+  <rect x="280" y="398" width="300" height="64" rx="8" fill="#1f1f1f" stroke="#6b7280" stroke-width="1"/>
+  <text x="430" y="424" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#d1d5db" text-anchor="middle">BullMQ Queue</text>
+  <text x="430" y="444" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">monitor-checks · repeatable jobs</text>
+
+  <!-- Arrow: Queue → Worker -->
+  <line x1="430" y1="462" x2="430" y2="522" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="445" y="476" width="80" height="18" rx="4" fill="#0f1117"/>
+  <text x="485" y="489" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8892a4" text-anchor="middle">dequeue job</text>
+
+  <!-- ── ROW 5: Worker ── -->
+  <rect x="180" y="522" width="500" height="64" rx="8" fill="#0d2d2a" stroke="#10b981" stroke-width="1"/>
+  <text x="430" y="548" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#6ee7b7" text-anchor="middle">BullMQ Worker</text>
+  <text x="430" y="568" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#10b981" text-anchor="middle">ping · write check · alert logic · SSE push</text>
+
+  <!-- Arrow: Worker → Target API -->
+  <line x1="680" y1="554" x2="750" y2="554" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Target API -->
+  <rect x="750" y="522" width="90" height="64" rx="8" fill="#1f1f1f" stroke="#6b7280" stroke-width="1"/>
+  <text x="795" y="548" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#d1d5db" text-anchor="middle">Target</text>
+  <text x="795" y="566" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">API endpoint</text>
+
+  <!-- Dashed: Worker → PostgreSQL (write check) -->
+  <path d="M220 586 L100 586 L100 372" fill="none" stroke="#8892a4" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+  <text x="50" y="490" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8892a4" text-anchor="middle" transform="rotate(-90 50 490)">write check / alert</text>
+
+  <!-- Dashed: Worker → SSE → Dashboard -->
+  <path d="M430 586 L430 630 L60 630 L60 186" fill="none" stroke="#8892a4" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+  <rect x="200" y="644" width="130" height="18" rx="4" fill="#0f1117"/>
+  <text x="265" y="657" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8892a4" text-anchor="middle">SSE push → dashboard</text>
+
+  <!-- ── Legend ── -->
+  <rect x="40" y="670" width="780" height="52" rx="6" fill="#1a1d27" stroke="#2a2d3e" stroke-width="0.5"/>
+
+  <line x1="64" y1="690" x2="104" y2="690" stroke="#6366f1" stroke-width="1.5"/>
+  <circle cx="84" cy="690" r="2" fill="#6366f1"/>
+  <text x="112" y="694" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#8892a4">Synchronous</text>
+
+  <line x1="64" y1="710" x2="104" y2="710" stroke="#8892a4" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="84" cy="710" r="2" fill="#8892a4"/>
+  <text x="112" y="714" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#8892a4">Asynchronous</text>
+
+  <text x="430" y="694" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#6366f1" text-anchor="middle" font-weight="600">uptime-pulse</text>
+  <text x="430" y="712" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">Node.js · TypeScript · Fastify · PostgreSQL · Redis · BullMQ · Next.js</text>
+</svg>
